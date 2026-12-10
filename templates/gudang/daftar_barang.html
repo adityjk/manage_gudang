@@ -43,7 +43,7 @@
                 <li class="{% if barang.kadaluarsa %}kadaluarsa{% endif %}">
                     <strong> {{barang.nama}} </strong>
                     <small> ({{barang.tempat_produksi}}) </small>
-                    {% if baran.halal %}
+                    {% if barang.halal %}
                         <span style="color: green;"> ✅Halal  </span>
                     {% else %}
                         <span style="color: red;"> ❌Non-Halal  </span>
@@ -52,7 +52,10 @@
 
                     {% if user.userprofile.role == 'pekerja' %}
                         <a href="{% url 'edit_barang' barang.id %}" class="btn btn-sm">Edit</a>
-                        <a href="{% url 'hapus_barang' barang.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Yakin ingin menghapus?');">Hapus</a>
+                        <form method="post" action="{% url 'hapus_barang' barang.id %}" style="display:inline" onsubmit="return confirm('Yakin ingin menghapus?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                        </form>
                     {% endif %}
                 </li>
             {% endfor %}
